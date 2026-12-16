@@ -1,0 +1,46 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+
+  SavingsGroup
+    addMember(alice): block 2, gas 45669, event MemberAdded
+    ✔ owner adds a member and emits MemberAdded
+    deposit(0.4 ETH): block 5, gas 47490, event Deposited
+    deposit(0.35 ETH): block 6, gas 30390, event Deposited
+    balanceOf(alice) = 0.75 ETH; balanceOf(bob) = 0 ETH
+    ✔ member deposits 0.4 and 0.35 ETH; balanceOf = 0.75 ETH
+    Expected revert: NotOwner; block 8, status 0
+    ✔ rejects non-owner adding members
+    Expected revert: NotMember; block 10, status 0
+    ✔ rejects non-member deposit
+    Expected revert: ZeroDeposit; block 13, status 0
+    ✔ rejects zero-value deposit
+
+  ProduceLog
+    approveCollector: block 15, gas 45440, event CollectorApproved
+    ✔ owner approves collector; approval flag is true
+    addDelivery(25 kg, A): block 18, gas 140352, event DeliveryLogged
+    deliveries(0): 25 kg, grade A, timestamp 1797434709; count = 1
+    ✔ approved collector adds delivery; array, timestamp and event match
+    Expected revert: NotOwner; block 20, status 0
+    ✔ rejects approval by non-owner
+    Expected revert: NotCollector; block 22, status 0
+    ✔ rejects unauthorized collector
+    Expected revert: InvalidDelivery; block 25, status 0
+    ✔ rejects delivery with zero kg
+
+  TicketSale
+    buy(0.01 ETH): block 27, gas 68008, event TicketPurchased
+    sold = 1; ticketsOf(buyer) = 1; fixed cap = 3
+    ✔ buy accepts exact fixed price and records ticket
+    Expected revert: WrongAmount; block 29, status 0
+    ✔ rejects wrong amount with custom error
+    buy #1: block 31, gas 68008, event TicketPurchased
+    buy #2: block 32, gas 33808, event TicketPurchased
+    buy #3: block 33, gas 33808, event TicketPurchased
+    Expected revert: SoldOut; block 34, status 0
+    sold remains 3; rejected buyer has 0 tickets
+    ✔ sells three tickets then rejects the fourth
+
+
+  13 passing (892ms)
+
